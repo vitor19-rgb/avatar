@@ -1,0 +1,337 @@
+
+@keyframes elementFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes containerFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+#landingPage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s ease-out;
+   
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#landingPage.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.landing-box {
+    width: 100%;
+    max-width: 600px; 
+    padding: 30px 40px;
+    
+
+    background: rgba(21, 21, 21, 0.75); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.animated-element {
+    opacity: 0; 
+    animation: elementFadeIn 0.8s ease-out forwards;
+}
+
+.landing-box { animation-delay: 0.2s; }
+.landing-logos { animation-delay: 0.4s; }
+.landing-texto { animation-delay: 0.6s; }
+.landing-botao { animation-delay: 0.8s; }
+
+
+.landing-logos {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+.logo-landing { height: 70px; width: auto; object-fit: contain; }
+.logo-landing.logo-cps { height: 75px; }
+
+.landing-texto {
+    font-size: 1.2em;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. BOTÃO FLUIDO (LANDING) */
+.landing-botao {
+    /* Cor de fundo semitransparente */
+    background-color: rgba(199, 0, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px); /* Efeito de vidro no próprio botão */
+    
+    color: white;
+    padding: 15px 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.landing-botao:hover {
+    background-color: rgba(199, 0, 20, 0.8); /* Mais opaco no hover */
+    transform: translateY(-2px);
+}
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url(https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/03/Foto-Sede-scaled.jpg);
+    background-size: cover;
+    min-height: 100vh;
+    background-attachment: fixed;
+    padding-top: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: none; 
+    opacity: 0; 
+
+    color: white;
+    margin: 20px auto;
+    width: 800px;
+    min-height: 750px;
+    height: auto;
+    
+    background: rgba(21, 21, 21, 0.75); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+
+.container.fade-in {
+    animation: containerFadeIn 0.5s ease-out 0.2s forwards;
+    animation-delay: 0.2s; 
+}
+
+
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ffffff33;
+    margin-bottom: 15px;
+}
+.logo-container { height: 60px; width: auto; object-fit: contain; }
+.logo-container.logo-cps { height: 65px; }
+.usuario { gap: 5px; display: flex; align-items: center; }
+.usuario img { width: 60px; }
+
+
+.form-group {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    border: 1px solid #999;
+    color: #ffffff;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+input::placeholder { color: #ccc; opacity: 1; }
+input:-ms-input-placeholder { color: #ccc; }
+input::-ms-input-placeholder { color: #ccc; }
+
+
+input:focus {
+    border-color: #c70014; 
+    outline: none;
+}
+
+
+input[type="file"] {
+    color: #ccc;
+}
+input[type="file"]::-webkit-file-upload-button {
+
+    background-color: rgba(199, 0, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+input[type="file"]::-webkit-file-upload-button:hover {
+    background: rgba(199, 0, 20, 0.8);
+}
+
+
+button[type="submit"] {
+   
+    background-color: rgba(199, 0, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+    background-color: rgba(199, 0, 20, 0.8);
+    transform: translateY(-1px);
+}
+
+.mensagem { padding: 12px; margin-top: 15px; border-radius: 6px; font-weight: bold; text-align: center; }
+.mensagem.success { background-color: #e8f8ece1; color: #155724; border: 1px solid #c3e6cb; }
+.mensagem.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.mensagem.info { background-color: #cce5ff; color: #004085; border: 1px solid #b8daff; }
+
+
+.lista-usuarios {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 15px;
+}
+
+.usuario-card {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    transition: box-shadow 0.3s, background-color 0.3s;
+}
+
+.usuario-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 3px solid #c70014; /* Mantive a borda sólida para destaque */
+    flex-shrink: 0;
+}
+
+.info { overflow: hidden; word-break: break-word; }
+.info h3 { margin: 0; font-size: 1.2em; color: #ffffff; }
+.info p { margin: 2px 0 0 0; color: #eeeeee; font-size: 0.9em; }
+
+
+.btn-excluir {
+ 
+    background-color: rgba(220, 53, 69, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-left: auto;
+    transition: background-color 0.3s;
+}
+
+.btn-excluir:hover {
+    background-color: rgba(220, 53, 69, 0.8);
+}
+
+
+@media (max-width: 768px) {
+    
+
+    .landing-box {
+        padding: 20px;
+    }
+    .landing-logos { flex-direction: column; }
+    .logo-landing { height: 60px; }
+    .logo-landing.logo-cps { height: 65px; }
+    .landing-texto { font-size: 1em; padding: 0; }
+
+ 
+    body { padding-top: 0; padding-bottom: 16px; }
+
+    .container {
+        width: 95%;
+        height: auto;
+        padding: 20px;
+        margin: 10px auto;
+    }
+
+    .container-header { margin-bottom: 10px; padding-bottom: 10px; }
+    .logo-container { height: 40px; }
+    .logo-container.logo-cps { height: 45px; }
+    h1 { font-size: 2em; }
+    .lista-usuarios { grid-template-columns: 1fr; }
+    .usuario-card .info { font-size: 0.95em; }
+}
